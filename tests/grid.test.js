@@ -156,6 +156,12 @@ test('the static entry is English and has no external runtime dependencies', () 
   assert.match(html, /<title>Grid Calculator/);
 });
 
+test('the legacy header branding is absent and the plain calculator title remains', () => {
+  assert.doesNotMatch(html, /gridcalc\.|v2\.0|class="brand"|class="version"/i);
+  assert.match(html, /<h1 id="pageTitle">Grid Calculator<\/h1>/);
+  assert.match(html, /id="nextJoke"/);
+});
+
 test('randomized inputs preserve formulas and stay inside safe canvas limits', () => {
   let seed = 12345;
   const random = max => { seed = (seed * 16807) % 2147483647; return seed % max; };

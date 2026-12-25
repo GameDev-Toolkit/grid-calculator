@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Make pixel-perfect square grids for games, design, and whatever else is on your grid. Customize, preview, and export PNG, SVG, or CSS right in your browser.">
-  <meta name="theme-color" content="#0b1017">
-  <title>Grid Calculator — Make every pixel count.</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a3f36b'/%3E%3Cpath d='M15 15h13v13H15zm21 0h13v13H36zM15 36h13v13H15zm21 0h13v13H36z' fill='%23101813'/%3E%3C/svg%3E">
+  <meta name="description" content="Create square grids with equal cells. Customize, preview, and export PNG, SVG, or CSS in your browser.">
+  <meta name="theme-color" content="#17191c">
+  <title>Grid Calculator — Square grid tool</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23e7a76a'/%3E%3Cpath d='M15 15h13v13H15zm21 0h13v13H36zM15 36h13v13H15zm21 0h13v13H36z' fill='%2317191c'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: dark;
-      --page: #0b1017;
-      --panel: #111925;
-      --panel-deep: #0e151f;
-      --field: #0c131d;
-      --border: #243043;
-      --border-soft: #1d2939;
-      --text: #edf3fa;
-      --muted: #91a0b5;
-      --muted-dark: #8292a8;
-      --accent: #a3f36b;
-      --accent-hover: #b9ff8b;
-      --accent-dim: rgba(163, 243, 107, .10);
-      --amber: #ffc078;
-      --radius: 15px;
+      --page: #17191c;
+      --panel: #202327;
+      --panel-deep: #1b1e21;
+      --field: #181b1e;
+      --border: #383e43;
+      --border-soft: #2e3338;
+      --text: #f0ede7;
+      --muted: #b0b3b1;
+      --muted-dark: #959c99;
+      --accent: #e7a76a;
+      --accent-hover: #f2b77d;
+      --amber: #e9b16f;
+      --radius: 8px;
       --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -39,205 +38,190 @@
     button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
     button { color: inherit; }
-    ::selection { background: var(--accent); color: #101813; }
+    ::selection { background: var(--accent); color: var(--page); }
     .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
     .icon { display: inline-block; width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; transform: translateY(-160%); padding: 10px 16px; border-radius: 7px; background: var(--accent); color: #101813; font-weight: 700; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; transform: translateY(-160%); padding: 10px 16px; border-radius: 6px; background: var(--accent); color: var(--page); font-weight: 700; }
     .skip-link:focus { transform: none; }
 
-    .topbar { height: 68px; border-bottom: 1px solid var(--border-soft); background: #0c121b; }
-    .topbar-inner { max-width: 1360px; height: 100%; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #101813; box-shadow: 0 0 22px rgba(163, 243, 107, .15); }
-    .brand-mark .icon { width: 21px; height: 21px; stroke-width: 2; }
-    .brand-name { color: #f2f6fa; font-size: 20px; font-weight: 750; letter-spacing: -.8px; line-height: 1; }
-    .brand-name span { color: var(--accent); }
-    .version { margin-left: 2px; padding: 2px 6px; border: 1px solid #2b3a4a; border-radius: 4px; color: var(--muted); font: 9px/1.25 var(--mono); letter-spacing: .1px; }
-    .nav { height: 100%; display: flex; align-items: center; gap: 29px; }
+    .topbar { height: 58px; border-bottom: 1px solid var(--border-soft); background: var(--panel-deep); }
+    .topbar-inner { max-width: 1360px; height: 100%; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; }
+    .nav { display: flex; align-items: center; gap: 25px; width: 100%; height: 100%; }
     .nav-link { display: inline-flex; align-items: center; gap: 7px; position: relative; height: 100%; padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 550; white-space: nowrap; transition: color .18s ease; }
     .nav-link:hover { color: var(--text); }
-    .nav-link.active { color: var(--text); }
-    .nav-link.active::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--accent); border-radius: 2px 2px 0 0; }
+    .nav-link.active { margin-right: auto; color: var(--text); }
+    .nav-link.active::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--accent); }
     .nav-link .icon { width: 15px; height: 15px; }
-    .nav-divider { width: 1px; height: 19px; background: var(--border); }
 
-    .shell { max-width: 1360px; margin: 0 auto; padding: 24px 36px 0; }
-    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 20px; }
-    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--accent); font: 10px/1.3 var(--mono); font-weight: 650; letter-spacing: 1.25px; }
-    .eyebrow::before { content: ""; width: 15px; height: 1px; background: var(--accent); }
-    h1 { margin: 0; color: #f1f5fa; font-size: clamp(29px, 3.1vw, 41px); font-weight: 720; line-height: 1.08; letter-spacing: -1.75px; }
-    h1 span { color: var(--accent); }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 29px 36px 0; }
+    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 25px; }
+    h1 { margin: 0; color: var(--text); font-size: clamp(29px, 3.1vw, 35px); font-weight: 650; line-height: 1.15; letter-spacing: -.8px; }
     .intro-copy { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .hero-actions { display: flex; align-items: center; gap: 16px; padding-bottom: 2px; flex: 0 0 auto; }
     .privacy-note { display: flex; align-items: center; gap: 6px; color: var(--muted-dark); font-size: 11px; white-space: nowrap; }
-    .privacy-note .icon { width: 14px; height: 14px; color: var(--accent); }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 13px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 650; line-height: 1.2; white-space: nowrap; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+    .privacy-note .icon { width: 14px; height: 14px; color: var(--muted); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 13px; border: 1px solid transparent; border-radius: 6px; font-size: 12px; font-weight: 650; line-height: 1.2; white-space: nowrap; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
     .button:active { transform: translateY(1px); }
     .button .icon { width: 16px; height: 16px; }
-    .button-secondary { border-color: #2c3a4d; background: #141e2b; color: #e4edf7; }
-    .button-secondary:hover { border-color: #4a6077; background: #1a2838; }
-    .button-primary { border-color: var(--accent); background: var(--accent); color: #14200e; box-shadow: 0 3px 14px rgba(163, 243, 107, .11); }
+    .button-secondary { border-color: var(--border); background: var(--panel); color: var(--text); }
+    .button-secondary:hover { border-color: #60676b; background: #2a2e32; }
+    .button-primary { border-color: var(--accent); background: var(--accent); color: var(--page); }
     .button-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
 
     .workbench { display: grid; grid-template-columns: 306px minmax(0, 1fr); align-items: start; gap: 20px; }
-    .panel { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); box-shadow: 0 10px 28px rgba(0, 0, 0, .12); }
+    .panel { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
     .controls-panel { padding: 19px 19px 15px; }
     .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .panel-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .section-index { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px; border: 1px solid #2b3a4c; border-radius: 7px; color: var(--accent); font: 10px/1 var(--mono); }
-    .overline { margin: 0 0 2px; color: var(--muted-dark); font: 9px/1.1 var(--mono); font-weight: 650; letter-spacing: .85px; }
-    .panel h2 { margin: 0; color: #eff4fa; font-size: 15px; font-weight: 680; line-height: 1.15; letter-spacing: -.2px; }
-    .icon-button { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 auto; padding: 0; border: 1px solid #2a384a; border-radius: 7px; background: #151f2d; color: var(--muted); transition: color .18s ease, border-color .18s ease, background .18s ease; }
-    .icon-button:hover { border-color: #52677d; background: #1d2b3b; color: var(--accent); }
+    .panel h2 { margin: 0; color: var(--text); font-size: 16px; font-weight: 620; line-height: 1.2; letter-spacing: -.15px; }
+    .icon-button { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 auto; padding: 0; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--muted); transition: color .18s ease, border-color .18s ease, background .18s ease; }
+    .icon-button:hover { border-color: #60676b; background: #2a2e32; color: var(--accent); }
     .icon-button .icon { width: 15px; height: 15px; }
 
-    .control-stack { display: grid; gap: 10px; margin-top: 18px; }
+    .control-stack { display: grid; gap: 12px; margin-top: 18px; }
     .field-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-    .field-heading label { color: #dce6f2; font-size: 12px; font-weight: 620; line-height: 1.2; }
-    .field-unit { color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .4px; }
-    .stepper { display: grid; grid-template-columns: 37px minmax(0, 1fr) 37px; height: 35px; overflow: hidden; border: 1px solid #2b3a4e; border-radius: 7px; background: var(--field); }
+    .field-heading label { color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.2; }
+    .field-unit { color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .3px; }
+    .stepper { display: grid; grid-template-columns: 37px minmax(0, 1fr) 37px; height: 35px; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; background: var(--field); }
     .stepper:focus-within { border-color: var(--accent); }
-    .stepper button { display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: #172233; color: #a7b6ca; transition: color .15s ease, background .15s ease; }
-    .stepper button:hover:not(:disabled) { background: #23354a; color: var(--accent); }
+    .stepper button { display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: #262b2f; color: var(--muted); transition: color .15s ease, background .15s ease; }
+    .stepper button:hover:not(:disabled) { background: #343a3e; color: var(--accent); }
     .stepper button .icon { width: 15px; height: 15px; }
-    .stepper input { width: 100%; min-width: 0; padding: 0 5px; border: 0; outline: none; background: transparent; color: #f0f5fb; text-align: center; font: 13px/1 var(--mono); font-weight: 650; appearance: textfield; -moz-appearance: textfield; }
+    .stepper input { width: 100%; min-width: 0; padding: 0 5px; border: 0; outline: none; background: transparent; color: var(--text); text-align: center; font: 13px/1 var(--mono); font-weight: 650; appearance: textfield; -moz-appearance: textfield; }
     .stepper input:focus-visible { outline: none; }
     .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
     .field-hint { margin: 3px 0 0; color: var(--muted-dark); font-size: 10px; line-height: 1.2; }
 
     .presets-section, .appearance-section { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border-soft); }
     .section-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
-    .section-row h3 { margin: 0; color: #dce6f2; font-size: 12px; font-weight: 650; }
+    .section-row h3 { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; }
     .section-row > span { color: var(--muted-dark); font-size: 10px; }
     .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .preset { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 36px; padding: 5px 7px; border: 1px solid #2a394d; border-radius: 7px; background: #141f2e; color: #dce6f2; text-align: left; transition: border-color .18s ease, background .18s ease, color .18s ease; }
-    .preset:hover { border-color: #52677d; background: #1b2a3c; }
-    .preset[aria-pressed="true"] { border-color: #75b74c; background: #1b2b22; color: var(--accent); }
-    .preset .icon { width: 16px; height: 16px; color: #8ea2b9; }
+    .preset { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 36px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--text); text-align: left; transition: border-color .18s ease, background .18s ease, color .18s ease; }
+    .preset:hover { border-color: #60676b; background: #2a2e32; }
+    .preset[aria-pressed="true"] { border-color: var(--accent); background: #332b24; color: var(--accent); }
+    .preset .icon { width: 16px; height: 16px; color: var(--muted); }
     .preset[aria-pressed="true"] .icon { color: var(--accent); }
     .preset span { display: grid; min-width: 0; gap: 1px; }
-    .preset strong { overflow: hidden; color: inherit; font-size: 10px; font-weight: 650; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+    .preset strong { overflow: hidden; color: inherit; font-size: 10px; font-weight: 600; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
     .preset small { color: var(--muted-dark); font: 9px/1.15 var(--mono); white-space: nowrap; }
-    .preset[aria-pressed="true"] small { color: #9dc67f; }
+    .preset[aria-pressed="true"] small { color: #e8bd91; }
 
     .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-    .color-control { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 35px; padding: 5px 6px; border: 1px solid #2a394d; border-radius: 7px; background: #141f2e; cursor: pointer; }
-    .color-control:hover { border-color: #52677d; }
+    .color-control { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 35px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--field); cursor: pointer; }
+    .color-control:hover { border-color: #60676b; }
     .color-control:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .swatch { position: relative; display: block; width: 23px; height: 23px; flex: 0 0 23px; overflow: hidden; border: 1px solid #53637a; border-radius: 5px; background: var(--swatch); }
+    .swatch { position: relative; display: block; width: 23px; height: 23px; flex: 0 0 23px; overflow: hidden; border: 1px solid #666e72; border-radius: 4px; background: var(--swatch); }
     .swatch input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
     .color-text { display: grid; min-width: 0; gap: 1px; }
-    .color-text span { color: #dce6f2; font-size: 10px; font-weight: 620; line-height: 1.1; }
+    .color-text span { color: var(--text); font-size: 10px; font-weight: 600; line-height: 1.1; }
     .color-text code { overflow: hidden; color: var(--muted-dark); font: 9px/1.1 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; min-height: 29px; cursor: pointer; }
     .toggle-row + .toggle-row { margin-top: 4px; }
     .toggle-copy { display: grid; gap: 1px; }
-    .toggle-title { color: #dce6f2; font-size: 11px; font-weight: 560; line-height: 1.2; }
+    .toggle-title { color: var(--text); font-size: 11px; font-weight: 550; line-height: 1.2; }
     .toggle-hint { color: var(--muted-dark); font-size: 9px; line-height: 1.2; }
     .switch-input { position: absolute; right: 0; width: 1px; height: 1px; opacity: 0; }
-    .switch { position: relative; width: 29px; height: 16px; flex: 0 0 29px; border: 1px solid #3a4b61; border-radius: 20px; background: #233247; transition: background .18s ease, border-color .18s ease; }
-    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #91a0b5; transition: transform .18s ease, background .18s ease; }
+    .switch { position: relative; width: 29px; height: 16px; flex: 0 0 29px; border: 1px solid #50585d; border-radius: 4px; background: #30363a; transition: background .18s ease, border-color .18s ease; }
+    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 2px; background: #a4aba8; transition: transform .18s ease, background .18s ease; }
     .switch-input:checked + .switch { border-color: var(--accent); background: var(--accent); }
-    .switch-input:checked + .switch::after { transform: translateX(13px); background: #14200e; }
+    .switch-input:checked + .switch::after { transform: translateX(13px); background: var(--page); }
     .switch-input:focus-visible + .switch { outline: 2px solid var(--accent); outline-offset: 3px; }
     .control-note { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--muted-dark); font-size: 9px; line-height: 1.4; }
-    .control-note .icon { width: 13px; height: 13px; color: var(--accent); }
+    .control-note .icon { width: 13px; height: 13px; color: var(--muted); }
 
     .workspace { display: grid; min-width: 0; gap: 15px; }
     .preview-panel { overflow: hidden; }
     .preview-heading { min-height: 58px; padding: 10px 17px; }
     .preview-tools { display: flex; align-items: center; gap: 10px; }
-    .tool-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 29px; padding: 0 7px; border: 1px solid #2b3a4e; border-radius: 6px; background: #172233; color: var(--muted); font-size: 10px; font-weight: 560; white-space: nowrap; transition: color .18s ease, border-color .18s ease, background .18s ease; }
-    .tool-button:hover { border-color: #52677d; background: #203149; color: var(--text); }
-    .tool-button[aria-pressed="true"] { border-color: #45683a; background: #1b2b22; color: var(--accent); }
+    .tool-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 29px; padding: 0 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--muted); font-size: 10px; font-weight: 550; white-space: nowrap; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+    .tool-button:hover { border-color: #60676b; background: #2a2e32; color: var(--text); }
+    .tool-button[aria-pressed="true"] { border-color: #927052; background: #332b24; color: var(--accent); }
     .tool-button .icon { width: 13px; height: 13px; }
-    .zoom-controls { display: flex; align-items: center; height: 29px; overflow: hidden; border: 1px solid #2b3a4e; border-radius: 6px; background: #172233; }
+    .zoom-controls { display: flex; align-items: center; height: 29px; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; background: var(--field); }
     .zoom-controls button { display: grid; place-items: center; height: 100%; min-width: 27px; padding: 0 5px; border: 0; background: transparent; color: var(--muted); font-size: 10px; font-weight: 650; }
-    .zoom-controls button:hover:not(:disabled) { background: #23354a; color: var(--accent); }
+    .zoom-controls button:hover:not(:disabled) { background: #2a2e32; color: var(--accent); }
     .zoom-controls button[aria-pressed="true"] { color: var(--accent); }
     .zoom-controls button .icon { width: 13px; height: 13px; }
-    .zoom-value { min-width: 41px; padding: 0 3px; color: #dce6f2; text-align: center; font: 9px/1 var(--mono); white-space: nowrap; }
-    .preview-stage { position: relative; height: 360px; overflow: hidden; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background-color: #0d141e; background-image: linear-gradient(45deg, #111a27 25%, transparent 25%), linear-gradient(-45deg, #111a27 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #111a27 75%), linear-gradient(-45deg, transparent 75%, #111a27 75%); background-position: 0 0, 0 9px, 9px -9px, -9px 0; background-size: 18px 18px; }
-    .stage-topline, .stage-bottomline { position: absolute; z-index: 2; right: 15px; left: 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #8293aa; font: 9px/1 var(--mono); letter-spacing: .25px; pointer-events: none; }
+    .zoom-value { min-width: 41px; padding: 0 3px; color: var(--text); text-align: center; font: 9px/1 var(--mono); white-space: nowrap; }
+    .preview-stage { position: relative; height: 360px; overflow: hidden; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background-color: #191c1f; background-image: linear-gradient(45deg, #202428 25%, transparent 25%), linear-gradient(-45deg, #202428 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #202428 75%), linear-gradient(-45deg, transparent 75%, #202428 75%); background-position: 0 0, 0 9px, 9px -9px, -9px 0; background-size: 18px 18px; }
+    .stage-topline, .stage-bottomline { position: absolute; z-index: 2; right: 15px; left: 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .1px; pointer-events: none; }
     .stage-topline { top: 13px; }
     .stage-bottomline { bottom: 13px; }
     .stage-topline > span:first-child, .stage-bottomline > span:first-child { display: inline-flex; align-items: center; gap: 5px; }
-    .stage-topline i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(163, 243, 107, .6); }
-    .stage-bottomline .icon { width: 11px; height: 11px; color: var(--accent); }
-    .stage-scroll { position: absolute; inset: 0; display: flex; overflow: auto; padding: 36px 42px 29px 47px; scrollbar-color: #3b526d #111a27; scrollbar-width: thin; }
+    .stage-topline i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+    .stage-bottomline .icon { width: 11px; height: 11px; color: var(--muted); }
+    .stage-scroll { position: absolute; inset: 0; display: flex; overflow: auto; padding: 36px 42px 29px 47px; scrollbar-color: #555e63 #191c1f; scrollbar-width: thin; }
     .canvas-area { position: relative; width: 300px; height: 300px; flex: 0 0 auto; margin: auto; }
-    .canvas-wrap { position: relative; z-index: 1; width: 100%; height: 100%; outline: 1px solid #53657e; background: repeating-conic-gradient(#e1e6ed 0% 25%, #f7f9fc 0% 50%) 50% / 16px 16px; box-shadow: 0 12px 38px rgba(0, 0, 0, .5); }
+    .canvas-wrap { position: relative; z-index: 1; width: 100%; height: 100%; outline: 1px solid #646d72; background: repeating-conic-gradient(#d7d9d6 0% 25%, #eef0ec 0% 50%) 50% / 16px 16px; }
     canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
-    .ruler { position: absolute; z-index: 2; color: #8fa0b7; font: 8px/1 var(--mono); pointer-events: none; }
+    .ruler { position: absolute; z-index: 2; color: var(--muted); font: 9px/1 var(--mono); pointer-events: none; }
     .ruler span { position: absolute; white-space: nowrap; }
-    .ruler-x { top: -23px; left: 0; width: 100%; height: 19px; border-bottom: 1px solid #3a4d64; }
-    .ruler-x::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; opacity: .75; background: repeating-linear-gradient(to right, #51667e 0 1px, transparent 1px 10%); }
+    .ruler-x { top: -23px; left: 0; width: 100%; height: 19px; border-bottom: 1px solid #4c555a; }
+    .ruler-x::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; opacity: .75; background: repeating-linear-gradient(to right, #626d73 0 1px, transparent 1px 10%); }
     .ruler-x span { top: 3px; transform: translateX(-50%); }
     .ruler-x span:first-child { transform: none; }
     .ruler-x span:last-child { transform: translateX(-100%); }
-    .ruler-y { top: 0; left: -29px; width: 25px; height: 100%; border-right: 1px solid #3a4d64; }
-    .ruler-y::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 3px; opacity: .75; background: repeating-linear-gradient(to bottom, #51667e 0 1px, transparent 1px 10%); }
+    .ruler-y { top: 0; left: -29px; width: 25px; height: 100%; border-right: 1px solid #4c555a; }
+    .ruler-y::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 3px; opacity: .75; background: repeating-linear-gradient(to bottom, #626d73 0 1px, transparent 1px 10%); }
     .ruler-y span { right: 6px; transform: translateY(-50%); }
     .ruler-y span:first-child { transform: none; }
     .ruler-y span:last-child { transform: translateY(-100%); }
-    .ruler-corner { position: absolute; top: -21px; left: -29px; width: 25px; color: #73879f; text-align: right; font: 8px/1 var(--mono); }
+    .ruler-corner { position: absolute; top: -21px; left: -29px; width: 25px; color: var(--muted-dark); text-align: right; font: 8px/1 var(--mono); }
     .canvas-area.rulers-hidden .ruler, .canvas-area.rulers-hidden .ruler-corner { display: none; }
     .preview-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 6px 17px; }
-    .preview-footer > div { display: flex; align-items: center; gap: 6px; min-width: 0; color: #dce6f2; font-size: 10px; }
-    .status-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 7px rgba(163, 243, 107, .35); }
-    .preview-footer.adjusted .status-dot { background: var(--amber); box-shadow: 0 0 7px rgba(255, 192, 120, .35); }
-    .preview-footer-note { display: inline-flex; align-items: center; gap: 5px; color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .2px; white-space: nowrap; }
+    .preview-footer > div { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text); font-size: 10px; }
+    .status-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--accent); }
+    .preview-footer.adjusted .status-dot { background: var(--amber); }
+    .preview-footer-note { display: inline-flex; align-items: center; gap: 5px; color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .1px; white-space: nowrap; }
     .preview-footer-note .icon { width: 12px; height: 12px; }
 
     .math-panel { padding: 14px 17px 13px; }
     .math-heading { margin-bottom: 10px; }
-    .math-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid #375235; border-radius: 4px; background: #1b2b22; color: var(--accent); font: 9px/1 var(--mono); letter-spacing: .2px; white-space: nowrap; }
-    .math-badge .icon { width: 11px; height: 11px; }
-    .math-badge.adjusted { border-color: #694b32; background: #33271f; color: var(--amber); }
-    .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-    .metric { min-width: 0; padding: 8px; border: 1px solid #27364a; border-radius: 7px; background: #101a28; }
+    .math-badge { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 10px; font-weight: 550; white-space: nowrap; }
+    .math-badge .icon { width: 12px; height: 12px; }
+    .math-badge.adjusted { color: var(--amber); }
+    .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; background: var(--border); }
+    .metric { min-width: 0; padding: 9px 8px; background: var(--field); }
     .metric-label { display: block; margin-bottom: 4px; overflow: hidden; color: var(--muted); font-size: 10px; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
-    .metric output { display: block; overflow: hidden; color: #edf4fb; font: 14px/1.1 var(--mono); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-    .metric:nth-child(2) output, .metric:nth-child(3) output { color: var(--accent); }
+    .metric output { display: block; overflow: hidden; color: var(--text); font: 14px/1.1 var(--mono); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .metric:nth-child(2) output { color: var(--accent); }
     .metric output small { color: var(--muted-dark); font-size: 9px; font-weight: 500; }
     .calculation-note { display: flex; align-items: center; gap: 6px; min-height: 17px; margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.3; }
-    .calculation-note .icon { width: 13px; height: 13px; color: var(--accent); }
-    .calculation-note.adjusted { color: var(--amber); }
-    .calculation-note.adjusted .icon { color: var(--amber); }
+    .calculation-note .icon { width: 13px; height: 13px; color: var(--muted); }
+    .calculation-note.adjusted, .calculation-note.adjusted .icon { color: var(--amber); }
     .export-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--border-soft); }
-    .export-copy > span { display: block; margin-bottom: 2px; color: var(--muted-dark); font: 9px/1 var(--mono); letter-spacing: .3px; }
-    .export-copy p { margin: 0; color: #dce6f2; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .export-copy > span { display: block; margin-bottom: 2px; color: var(--muted-dark); font-size: 10px; }
+    .export-copy p { margin: 0; color: var(--text); font-size: 11px; font-weight: 550; white-space: nowrap; }
     .export-actions { display: flex; align-items: center; gap: 6px; }
     .export-actions .button { min-height: 35px; padding: 0 9px; font-size: 11px; }
     .export-actions .button .icon { width: 14px; height: 14px; }
 
     .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 52px; padding: 10px 1px; }
     .joke { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--muted); }
-    .joke > .icon { width: 15px; height: 15px; color: var(--accent); }
     .joke p { margin: 0; font-size: 11px; line-height: 1.4; }
-    .joke p span { color: #dce6f2; font-weight: 600; }
+    .joke p span { color: var(--text); font-weight: 600; }
     .joke p #gridJoke { color: inherit; font-weight: 400; }
-    .joke-button { display: grid; place-items: center; width: 23px; height: 23px; flex: 0 0 23px; padding: 0; border: 1px solid #2b3a4e; border-radius: 5px; background: #151f2d; color: var(--muted); }
-    .joke-button:hover { border-color: #52677d; color: var(--accent); }
+    .joke-button { display: grid; place-items: center; width: 23px; height: 23px; flex: 0 0 23px; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--field); color: var(--muted); }
+    .joke-button:hover { border-color: #60676b; color: var(--accent); }
     .joke-button .icon { width: 12px; height: 12px; }
     .shortcuts { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; color: var(--muted-dark); font-size: 9px; white-space: nowrap; }
     .shortcuts > span { display: inline-flex; align-items: center; gap: 4px; }
-    kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border: 1px solid #34445a; border-radius: 3px; background: #141e2b; color: #c4d0e0; font: 8px/1 var(--mono); }
+    kbd { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border: 1px solid #50585d; border-radius: 3px; background: var(--field); color: var(--text); font: 8px/1 var(--mono); }
 
-    .toast { position: fixed; z-index: 5; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 9px; max-width: min(380px, calc(100vw - 48px)); padding: 12px 15px; border: 1px solid #4c7040; border-radius: 9px; background: #1b2b22; color: #edf8e9; box-shadow: 0 12px 32px rgba(0, 0, 0, .4); font-size: 12px; animation: toast-in .2s ease-out; }
+    .toast { position: fixed; z-index: 5; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 9px; max-width: min(380px, calc(100vw - 48px)); padding: 12px 15px; border: 1px solid #927052; border-radius: 6px; background: var(--panel); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); font-size: 12px; animation: toast-in .2s ease-out; }
     .toast .icon { width: 17px; height: 17px; color: var(--accent); }
     @keyframes toast-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-    .help-dialog { width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 23px; overflow: auto; border: 1px solid #34465d; border-radius: 15px; background: #111925; color: var(--text); box-shadow: 0 20px 70px rgba(0, 0, 0, .65); }
-    .help-dialog::backdrop { background: rgba(4, 8, 14, .75); backdrop-filter: blur(3px); }
+    .help-dialog { width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 23px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); box-shadow: 0 16px 48px rgba(0, 0, 0, .4); }
+    .help-dialog::backdrop { background: rgba(10, 12, 14, .75); }
     .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .dialog-heading h2 { margin: 0; color: var(--text); font-size: 22px; letter-spacing: -.4px; }
     .help-dialog p, .help-dialog li { color: var(--muted); font-size: 13px; }
-    .help-dialog strong { color: #edf3fa; }
+    .help-dialog strong { color: var(--text); }
     .help-dialog ul { padding-left: 18px; }
     .help-dialog li + li { margin-top: 7px; }
-    .formula { display: block; margin: 13px 0; padding: 10px; border: 1px solid #2b3a4e; border-radius: 6px; background: #0c131d; color: var(--accent); font: 11px/1.6 var(--mono); overflow-wrap: anywhere; }
+    .formula { display: block; margin: 13px 0; padding: 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--accent); font: 11px/1.6 var(--mono); overflow-wrap: anywhere; }
     .help-dialog .dialog-footer { margin-top: 18px; color: var(--muted-dark); font-size: 11px; }
-    .noscript { margin: 20px; padding: 14px; border: 1px solid var(--amber); border-radius: 8px; color: var(--amber); text-align: center; }
+    .noscript { margin: 20px; padding: 14px; border: 1px solid var(--amber); border-radius: 6px; color: var(--amber); text-align: center; }
 
     @media (min-width: 1150px) {
       .workbench { grid-template-columns: 330px minmax(0, 1fr); gap: 23px; }
@@ -266,22 +250,16 @@
       .export-row { justify-content: flex-end; }
     }
     @media (max-width: 710px) {
-      .topbar { height: 62px; }
-      .topbar-inner { padding: 0 17px; gap: 12px; }
-      .brand { gap: 7px; }
-      .brand-mark { width: 31px; height: 31px; }
-      .brand-mark .icon { width: 19px; height: 19px; }
-      .brand-name { font-size: 18px; }
-      .version { display: none; }
+      .topbar { height: 54px; }
+      .topbar-inner { padding: 0 17px; }
       .nav { gap: 14px; }
       .nav-link { font-size: 11px; }
       .nav-link .icon { width: 14px; height: 14px; }
-      .nav-divider { display: none; }
       .shell { padding: 25px 17px 0; }
       .intro { align-items: flex-start; gap: 10px; margin-bottom: 21px; }
-      h1 { font-size: clamp(27px, 6vw, 36px); letter-spacing: -1px; }
+      h1 { font-size: clamp(27px, 6vw, 32px); letter-spacing: -.5px; }
       .intro-copy { max-width: 340px; font-size: 11px; }
-      .hero-actions { padding-top: 20px; }
+      .hero-actions { padding-top: 2px; }
       .hero-actions .button { min-height: 32px; padding: 0 8px; font-size: 10px; }
       .hero-actions .button .icon { width: 13px; height: 13px; }
       .workbench { grid-template-columns: minmax(0, 1fr); gap: 15px; }
@@ -313,7 +291,6 @@
     }
     @media (max-width: 390px) {
       .nav { gap: 10px; }
-      .nav-link.active { display: none; }
       .hero-actions .button span { display: none; }
       .hero-actions .button { width: 32px; padding: 0; }
       .presets { grid-template-columns: 1fr 1fr; }
@@ -352,7 +329,6 @@
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3 9.8 9.8 3 12l6.8 2.2L12 21l2.2-6.8L21 12l-6.8-2.2L12 3Zm7 0v4m-2-2h4M5 17v4m-2-2h4"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
     <symbol id="i-pixel" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zm12 0h6v6h-6z"/></symbol>
     <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
@@ -363,15 +339,9 @@
   <a class="skip-link" href="#main">Skip to calculator</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="Grid Calculator home">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg></span>
-        <span class="brand-name">grid<span>calc.</span></span>
-        <span class="version">v2.0</span>
-      </a>
       <nav class="nav" aria-label="Main navigation">
         <a class="nav-link active" href="#main" aria-current="page">Calculator</a>
         <button class="nav-link" id="openHelp" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg> How it works</button>
-        <span class="nav-divider" aria-hidden="true"></span>
         <a class="nav-link github-link" href="https://github.com/GameDev-Toolkit/grid-calculator" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> <span>GitHub</span> <svg class="icon external-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </nav>
     </div>
@@ -380,12 +350,11 @@
   <main class="shell" id="main">
     <section class="intro" aria-labelledby="pageTitle">
       <div>
-        <p class="eyebrow">A LITTLE ORDER IN THE CHAOS</p>
-        <h1 id="pageTitle">Make every <span>pixel</span> count<span>.</span></h1>
-        <p class="intro-copy">Perfectly even grids for game maps, design systems, and people who alphabetize their pixels.</p>
+        <h1 id="pageTitle">Grid Calculator</h1>
+        <p class="intro-copy">Create square grids with equal cells. Preview and export them in your browser.</p>
       </div>
       <div class="hero-actions">
-        <span class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> 100% local. 0% drama.</span>
+        <span class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Runs locally in your browser.</span>
         <button class="button button-secondary" id="shareGrid" type="button" aria-label="Share grid" title="Copy a link to this grid"><svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg> <span>Share grid</span></button>
       </div>
     </section>
@@ -393,7 +362,7 @@
     <div class="workbench">
       <aside class="panel controls-panel" aria-labelledby="settingsTitle">
         <div class="panel-heading">
-          <div class="panel-title"><span class="section-index" aria-hidden="true">01</span><div><p class="overline">CONFIGURE</p><h2 id="settingsTitle">Grid settings</h2></div></div>
+          <h2 id="settingsTitle">Grid settings</h2>
           <button class="icon-button" id="resetGrid" type="button" aria-label="Reset grid" title="Reset to defaults (R)"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></button>
         </div>
 
@@ -405,7 +374,7 @@
               <input type="number" id="target_size" value="100" min="10" max="4096" step="1" inputmode="numeric" aria-describedby="sizeHint">
               <button type="button" data-step="target_size:10" aria-label="Increase canvas size" title="Increase canvas size"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
             </div>
-            <p class="field-hint" id="sizeHint">Width and height, always equal.</p>
+            <p class="field-hint" id="sizeHint">Width and height are equal.</p>
           </div>
           <div class="field">
             <div class="field-heading"><label for="cell_count">Cells per side</label><span class="field-unit">COUNT</span></div>
@@ -414,7 +383,7 @@
               <input type="number" id="cell_count" value="10" min="1" max="128" step="1" inputmode="numeric" aria-describedby="cellsHint">
               <button type="button" data-step="cell_count:1" aria-label="Increase cells per side" title="Increase cells per side"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
             </div>
-            <p class="field-hint" id="cellsHint">10 means 10 × 10. We do the math.</p>
+            <p class="field-hint" id="cellsHint">Number of cells across and down.</p>
           </div>
           <div class="field">
             <div class="field-heading"><label for="line_thickness">Line thickness</label><span class="field-unit">PX</span></div>
@@ -423,12 +392,12 @@
               <input type="number" id="line_thickness" value="1" min="1" max="64" step="1" inputmode="numeric" aria-describedby="thicknessHint">
               <button type="button" data-step="line_thickness:1" aria-label="Increase line thickness" title="Increase line thickness"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
             </div>
-            <p class="field-hint" id="thicknessHint">Internal dividers, and an optional border.</p>
+            <p class="field-hint" id="thicknessHint">Internal dividers and an optional border.</p>
           </div>
         </div>
 
         <section class="presets-section" aria-labelledby="presetsTitle">
-          <div class="section-row"><h3 id="presetsTitle">Quick presets</h3><span>Start somewhere good.</span></div>
+          <div class="section-row"><h3 id="presetsTitle">Quick presets</h3><span>Size / cells / line</span></div>
           <div class="presets">
             <button class="preset" type="button" data-preset="classic" aria-pressed="true" title="Classic: 100 pixels, 10 cells, 1 pixel lines"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span><strong>Classic</strong><small>100 / 10 / 1</small></span></button>
             <button class="preset" type="button" data-preset="pixel" aria-pressed="false" title="Pixel art: 63 pixels, 8 cells, 1 pixel lines"><svg class="icon" aria-hidden="true"><use href="#i-pixel"></use></svg><span><strong>Pixel art</strong><small>63 / 8 / 1</small></span></button>
@@ -438,21 +407,21 @@
         </section>
 
         <section class="appearance-section" aria-labelledby="appearanceTitle">
-          <div class="section-row"><h3 id="appearanceTitle">Make it yours</h3><span>Colors &amp; extras.</span></div>
+          <div class="section-row"><h3 id="appearanceTitle">Appearance</h3><span>Colors and borders</span></div>
           <div class="color-grid">
             <label class="color-control" for="cellColor"><span class="swatch" id="cellSwatch" style="--swatch:#ffffff"><input type="color" id="cellColor" value="#ffffff" aria-label="Cell color"></span><span class="color-text"><span>Cells</span><code id="cellColorValue">#FFFFFF</code></span></label>
             <label class="color-control" for="lineColor"><span class="swatch" id="lineSwatch" style="--swatch:#000000"><input type="color" id="lineColor" value="#000000" aria-label="Line color"></span><span class="color-text"><span>Lines</span><code id="lineColorValue">#000000</code></span></label>
           </div>
-          <label class="toggle-row" for="transparentCells"><span class="toggle-copy"><span class="toggle-title">Transparent cells</span><span class="toggle-hint">Let the background shine through.</span></span><input class="switch-input" type="checkbox" id="transparentCells"><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggle-row" for="outerBorder"><span class="toggle-copy"><span class="toggle-title">Outer border</span><span class="toggle-hint">Give the edges a little love.</span></span><input class="switch-input" type="checkbox" id="outerBorder"><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle-row" for="transparentCells"><span class="toggle-copy"><span class="toggle-title">Transparent cells</span><span class="toggle-hint">Leave cell backgrounds empty.</span></span><input class="switch-input" type="checkbox" id="transparentCells"><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle-row" for="outerBorder"><span class="toggle-copy"><span class="toggle-title">Outer border</span><span class="toggle-hint">Draw a border around the grid.</span></span><input class="switch-input" type="checkbox" id="outerBorder"><span class="switch" aria-hidden="true"></span></label>
         </section>
-        <div class="control-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>No outer lines by default. Less is grid.</span></div>
+        <div class="control-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Outer borders are off by default.</span></div>
       </aside>
 
       <div class="workspace">
         <section class="panel preview-panel" aria-labelledby="previewTitle">
           <div class="panel-heading preview-heading">
-            <div class="panel-title"><span class="section-index" aria-hidden="true">02</span><div><p class="overline">WORKSPACE</p><h2 id="previewTitle">Live preview</h2></div></div>
+            <h2 id="previewTitle">Live preview</h2>
             <div class="preview-tools">
               <button class="tool-button" id="toggleRulers" type="button" aria-label="Toggle rulers" aria-pressed="true" title="Toggle rulers"><svg class="icon" aria-hidden="true"><use href="#i-ruler"></use></svg><span>Rulers</span></button>
               <div class="zoom-controls" aria-label="Preview zoom">
@@ -464,7 +433,7 @@
             </div>
           </div>
           <div class="preview-stage" id="previewStage">
-            <div class="stage-topline" aria-hidden="true"><span><i></i> LIVE CANVAS</span><span id="stageDimensions">99 × 99 PX</span></div>
+            <div class="stage-topline" aria-hidden="true"><span><i></i> Canvas</span><span id="stageDimensions">99 × 99 px</span></div>
             <div class="stage-scroll" id="stageScroll">
               <div class="canvas-area" id="canvasArea">
                 <div class="ruler-corner" aria-hidden="true">px</div>
@@ -473,15 +442,15 @@
                 <div class="canvas-wrap"><canvas id="gridCanvas" width="99" height="99" role="img" aria-label="A 99 by 99 pixel grid with 10 by 10 cells">Your browser does not support canvas. Try a current browser to preview and export your grid.</canvas></div>
               </div>
             </div>
-            <div class="stage-bottomline" aria-hidden="true"><span><svg class="icon"><use href="#i-grid"></use></svg><span id="stageCells">100 cells / 10 × 10</span></span><span id="stageBorder">NO OUTER BORDER</span></div>
+            <div class="stage-bottomline" aria-hidden="true"><span><svg class="icon"><use href="#i-grid"></use></svg><span id="stageCells">100 cells / 10 × 10</span></span><span id="stageBorder">No outer border</span></div>
           </div>
-          <div class="preview-footer adjusted"><div><span class="status-dot" aria-hidden="true"></span><span id="previewStatus">Equal cells. A tiny size adjustment.</span></div><span class="preview-footer-note">EXPORTS AT ACTUAL SIZE <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div>
+          <div class="preview-footer adjusted"><div><span class="status-dot" aria-hidden="true"></span><span id="previewStatus">Canvas adjusted to keep cells equal.</span></div><span class="preview-footer-note">Exports at actual size <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div>
         </section>
 
         <section class="panel math-panel" aria-labelledby="mathTitle">
           <div class="panel-heading math-heading">
-            <div class="panel-title"><span class="section-index" aria-hidden="true">03</span><div><p class="overline">THE NUMBERS</p><h2 id="mathTitle">The math checks out.</h2></div></div>
-            <span class="math-badge adjusted" id="mathBadge"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span id="mathBadgeText">AUTO-ADJUSTED</span></span>
+            <h2 id="mathTitle">Grid calculations</h2>
+            <span class="math-badge adjusted" id="mathBadge"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span id="mathBadgeText">Size adjusted</span></span>
           </div>
           <div class="metrics" aria-label="Grid calculations">
             <div class="metric"><span class="metric-label">Target canvas</span><output id="val_target">100 × 100 <small>px</small></output></div>
@@ -491,9 +460,9 @@
             <div class="metric"><span class="metric-label">Line pixels</span><output id="val_lines_total">9 <small>px / axis</small></output></div>
             <div class="metric"><span class="metric-label">Cell pixels</span><output id="val_blocks_total">90 <small>px / axis</small></output></div>
           </div>
-          <div class="calculation-note adjusted" id="calculationNote"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span id="alert_panel" role="status" aria-live="polite">Adjusted from 100 to 99 px so every cell stays equal. No pixel left behind.</span></div>
+          <div class="calculation-note adjusted" id="calculationNote"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span id="alert_panel" role="status" aria-live="polite">Adjusted from 100 to 99 px to keep every cell equal.</span></div>
           <div class="export-row">
-            <div class="export-copy"><span>TAKE IT WITH YOU</span><p>Good grids travel well.</p></div>
+            <div class="export-copy"><span>Export</span><p>PNG and SVG use the actual canvas size.</p></div>
             <div class="export-actions">
               <button class="button button-secondary" id="copyCss" type="button" title="Copy the grid as CSS"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Copy CSS</button>
               <button class="button button-secondary" id="downloadSvg" type="button" title="Download a scalable SVG"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg> SVG</button>
@@ -505,14 +474,14 @@
     </div>
 
     <footer class="footer">
-      <div class="joke"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg><p><span>Pixel humor:</span> <span id="gridJoke">Why did the pixel get promoted? It always showed up in good resolution.</span></p><button class="joke-button" id="nextJoke" type="button" aria-label="Tell me another grid joke" title="Tell me another grid joke"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></button></div>
+      <div class="joke"><p><span>Grid joke:</span> <span id="gridJoke">Why did the grid get promoted? It always stayed in line.</span></p><button class="joke-button" id="nextJoke" type="button" aria-label="Tell me another grid joke" title="Tell me another grid joke"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></button></div>
       <div class="shortcuts" aria-label="Keyboard shortcuts"><span><kbd>R</kbd> reset</span><span><kbd>F</kbd> fit</span><span><kbd>E</kbd> export</span></div>
     </footer>
   </main>
 
   <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
-    <div class="dialog-heading"><h2 id="helpTitle">A little grid wisdom.</h2><button class="icon-button" id="closeHelp" type="button" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
-    <p>Grid Calculator makes square canvases with equally sized square cells. It runs entirely in your browser: no uploads, accounts, or suspicious pixel-tracking.</p>
+    <div class="dialog-heading"><h2 id="helpTitle">How the calculator works</h2><button class="icon-button" id="closeHelp" type="button" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <p>Grid Calculator creates square canvases with equally sized cells. Everything runs locally in your browser; nothing is uploaded.</p>
     <ul>
       <li><strong>Canvas size</strong> is your target width and height. <strong>Cells per side</strong> is the number of cells across, not the total.</li>
       <li><strong>Line thickness</strong> applies to internal dividers and, when enabled, the outer border. The border is included in the canvas size.</li>
@@ -520,10 +489,10 @@
       <li><strong>Rulers and zoom</strong> are preview-only. PNG and SVG always export at the actual size; CSS is ready to paste into a project.</li>
     </ul>
     <code class="formula">actual size = cells × cell size + line slots × thickness<br>line slots = cells − 1 + (outer border ? 2 : 0)</code>
-    <p class="dialog-footer">Limits: 10–4096 px canvas, 1–128 cells per side, and 1–64 px lines (capped when needed to stay within 4096 px). Because pixels are not a suggestion.</p>
+    <p class="dialog-footer">Limits: 10–4096 px canvas, 1–128 cells per side, and 1–64 px lines (capped when needed to stay within 4096 px).</p>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span id="toastMessage"></span></div>
-  <noscript><p class="noscript">JavaScript is needed to calculate and export grids. Enable it to give your pixels something to do.</p></noscript>
+  <noscript><p class="noscript">JavaScript is needed to calculate and export grids. Enable it to use the calculator.</p></noscript>
 
   <script id="grid-engine">
     const GridMath = (() => {
@@ -665,6 +634,7 @@
       const stepButtons = [...document.querySelectorAll('[data-step]')];
       const help = byId('helpDialog');
       const jokes = [
+        'Why did the grid get promoted? It always stayed in line.',
         'Why did the pixel get promoted? It always showed up in good resolution.',
         'I tried to organize a grid party. Everyone was square, but they knew how to line up.',
         'What did one grid say to the other? We should really get in line.',
@@ -697,7 +667,7 @@
         inputs.line_thickness.max = thicknessLimit;
         byId('thicknessHint').textContent = thicknessLimit < GridMath.LIMITS.thickness[1]
           ? `Limited to ${thicknessLimit} px to keep the canvas within 4096 px.`
-          : 'Internal dividers, and an optional border.';
+          : 'Internal dividers and an optional border.';
         byId('cellColor').value = state.cellColor;
         byId('lineColor').value = state.lineColor;
         byId('transparentCells').checked = state.transparent;
@@ -737,16 +707,16 @@
         const adjusted = result.delta !== 0;
         byId('mathBadge').classList.toggle('adjusted', adjusted);
         byId('mathBadge').querySelector('use').setAttribute('href', adjusted ? '#i-info' : '#i-check');
-        byId('mathBadgeText').textContent = adjusted ? 'AUTO-ADJUSTED' : 'EXACT FIT';
+        byId('mathBadgeText').textContent = adjusted ? 'Size adjusted' : 'Exact fit';
         document.querySelector('.preview-footer').classList.toggle('adjusted', adjusted);
         byId('calculationNote').classList.toggle('adjusted', adjusted);
         byId('alert_panel').textContent = adjusted
-          ? `Adjusted from ${state.size} to ${result.actual} px so every cell stays equal. No pixel left behind.`
-          : 'Perfect fit. Even the pixels are getting along.';
-        byId('stageDimensions').textContent = `${result.actual} × ${result.actual} PX`;
+          ? `Adjusted from ${state.size} to ${result.actual} px to keep every cell equal.`
+          : 'Exact fit. Every cell is the same size.';
+        byId('stageDimensions').textContent = `${result.actual} × ${result.actual} px`;
         byId('stageCells').textContent = `${result.totalCells} ${result.totalCells === 1 ? 'cell' : 'cells'} / ${state.cells} × ${state.cells}`;
-        byId('stageBorder').textContent = state.border ? 'OUTER BORDER ON' : 'NO OUTER BORDER';
-        byId('previewStatus').textContent = adjusted ? 'Equal cells. A tiny size adjustment.' : 'Pixel-perfect. As it should be.';
+        byId('stageBorder').textContent = state.border ? 'Outer border on' : 'No outer border';
+        byId('previewStatus').textContent = adjusted ? 'Canvas adjusted to keep cells equal.' : 'All cells are equal.';
         canvas.setAttribute('aria-label', `A ${result.actual} by ${result.actual} pixel grid with ${state.cells} by ${state.cells} cells${state.border ? ' and an outer border' : ''}${state.transparent ? ' and transparent cells' : ''}`);
       }
 
@@ -846,7 +816,7 @@
         Object.assign(state, preset);
         fitMode = true;
         calculateGrid();
-        toast(`${presetButtons.find(button => button.dataset.preset === name).querySelector('strong').textContent} preset loaded. A solid starting square.`);
+        toast(`${presetButtons.find(button => button.dataset.preset === name).querySelector('strong').textContent} preset loaded.`);
       }
 
       function reset() {
@@ -858,7 +828,7 @@
           try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* File previews may restrict history. */ }
         }
         calculateGrid();
-        toast('Back to square one. Literally.');
+        toast('Default settings restored.');
       }
 
       function setZoom(delta) {
@@ -896,7 +866,7 @@
         const finish = () => { button.disabled = false; button.removeAttribute('aria-busy'); };
         if (canvas.toBlob) {
           canvas.toBlob(blob => {
-            if (blob) { download(blob, GridMath.filename(current, 'png')); toast('PNG downloaded. Your pixels are going places.'); }
+            if (blob) { download(blob, GridMath.filename(current, 'png')); toast('PNG downloaded.'); }
             else toast('PNG export failed. Try SVG instead.');
             finish();
           }, 'image/png');
@@ -908,7 +878,7 @@
             document.body.appendChild(link);
             link.click();
             link.remove();
-            toast('PNG downloaded. Your pixels are going places.');
+            toast('PNG downloaded.');
           } catch { toast('PNG export failed. Try SVG instead.'); }
           finish();
         }
@@ -916,7 +886,7 @@
 
       function exportSVG() {
         download(new Blob([GridMath.svg(result)], { type: 'image/svg+xml;charset=utf-8' }), GridMath.filename(result, 'svg'));
-        toast('SVG downloaded. Infinitely scalable. Like your ambition.');
+        toast('SVG downloaded.');
       }
 
       async function copy(text) {
@@ -937,14 +907,14 @@
 
       async function copyCSS() {
         const copied = await copy(GridMath.css(result));
-        toast(copied ? 'CSS copied. Your grid is now a style icon.' : 'Could not copy CSS. Check your browser clipboard permissions.');
+        toast(copied ? 'CSS copied to clipboard.' : 'Could not copy CSS. Check your browser clipboard permissions.');
       }
 
       async function share() {
         const url = new URL(window.location.href);
         url.hash = GridMath.toHash(state);
         const copied = await copy(url.href);
-        toast(copied ? 'Grid link copied. Share the squares, not the drama.' : 'Could not copy the link. Check your browser clipboard permissions.');
+        toast(copied ? 'Grid link copied to clipboard.' : 'Could not copy the link. Check your browser clipboard permissions.');
       }
 
       for (const [id, key] of Object.entries(fields)) {
