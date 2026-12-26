@@ -1,5 +1,5 @@
 {
-  "name": "grid-calculator",
+  "name": "pixel-perfect-grid-calculator",
   "private": true,
   "version": "2.0.0",
   "description": "A dependency-free, pixel-perfect grid calculator for the browser.",
