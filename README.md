@@ -1,21 +1,21 @@
-# Grid Calculator
+# Pixel-Perfect Grid Calculator
 
 A dependency-free browser tool for calculating, previewing, and exporting pixel-perfect square grids.
 
-[![GitHub Pages workflow](https://github.com/GameDev-Toolkit/grid-calculator/actions/workflows/pages.yml/badge.svg)](https://github.com/GameDev-Toolkit/grid-calculator/actions/workflows/pages.yml)
+[![GitHub Pages workflow](https://github.com/GameDev-Toolkit/pixel-perfect-grid-calculator/actions/workflows/pages.yml/badge.svg)](https://github.com/GameDev-Toolkit/pixel-perfect-grid-calculator/actions/workflows/pages.yml)
 [![Version](https://img.shields.io/badge/version-2.0.0-e7a76a?style=for-the-badge)](package.json)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)](LICENSE)
 
-Grid Calculator is a static web application for game maps, pixel art, design systems, and layout planning. It keeps every cell square and equal, explains when the requested canvas size must change, and exports the result without uploading data to a server.
+Pixel-Perfect Grid Calculator is a static web application for game maps, pixel art, design systems, and layout planning. It keeps every cell square and equal, explains when the requested canvas size must change, and exports the result without uploading data to a server.
 
-[Open the live demo](https://gamedev-toolkit.github.io/grid-calculator/) · [View the source](index.html) · [Report an issue](https://github.com/GameDev-Toolkit/grid-calculator/issues)
+[Open the live demo](https://gamedev-toolkit.github.io/pixel-perfect-grid-calculator/) · [View the source](index.html) · [Report an issue](https://github.com/GameDev-Toolkit/pixel-perfect-grid-calculator/issues)
 
 > [!NOTE]
 > The entire application is contained in `index.html`. There is no framework, build step, runtime dependency, external asset, analytics code, or backend service.
 
 ## Table of Contents
 
-- [Title and Description](#grid-calculator)
+- [Title and Description](#pixel-perfect-grid-calculator)
 - [Features](#features)
 - [Tech Stack & Architecture](#tech-stack--architecture)
   - [Project Structure](#project-structure)
@@ -70,7 +70,7 @@ Grid Calculator is a static web application for game maps, pixel art, design sys
 <summary>Repository layout</summary>
 
 ```text
- grid-calculator/
+ pixel-perfect-grid-calculator/
  ├── .github/
  │   └── workflows/
  │       └── pages.yml       # Test and deploy workflow
@@ -142,8 +142,8 @@ The UI keeps preview-only state such as zoom and ruler visibility separate from 
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/GameDev-Toolkit/grid-calculator.git
-   cd grid-calculator
+   git clone https://github.com/GameDev-Toolkit/pixel-perfect-grid-calculator.git
+   cd pixel-perfect-grid-calculator
    ```
 
 2. Open `index.html` in a browser, or start a local static server:
@@ -287,7 +287,7 @@ The project is designed for static hosting. No application build is required: pu
 The project site is available at:
 
 ```text
-https://gamedev-toolkit.github.io/grid-calculator/
+https://gamedev-toolkit.github.io/pixel-perfect-grid-calculator/
 ```
 
 > [!IMPORTANT]
@@ -505,7 +505,7 @@ const defaults = {
 Example share URL:
 
 ```text
-https://gamedev-toolkit.github.io/grid-calculator/#size=300&cells=8&thickness=4&cell=abcdef&line=123456&transparent=1&border=1
+https://gamedev-toolkit.github.io/pixel-perfect-grid-calculator/#size=300&cells=8&thickness=4&cell=abcdef&line=123456&transparent=1&border=1
 ```
 
 The fragment is parsed with `URLSearchParams`. Invalid colors fall back to defaults, and unknown keys are ignored. The `#main` navigation anchor is not treated as grid configuration. Ruler visibility and zoom are preview-only and are not serialized. Fit mode caps automatic zoom at 800%; manual zoom can reach 1600%.

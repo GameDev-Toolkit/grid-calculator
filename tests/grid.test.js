@@ -153,13 +153,37 @@ test('the static entry is English and has no external runtime dependencies', () 
   assert.doesNotMatch(html, /[\u0400-\u04ff]/u);
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"[^>]+href="https?:/i);
-  assert.match(html, /<title>Grid Calculator/);
+  assert.match(html, /<title>Pixel-Perfect Grid Calculator/);
 });
 
-test('the legacy header branding is absent and the plain calculator title remains', () => {
+test('the legacy header branding is absent and the renamed calculator title remains', () => {
   assert.doesNotMatch(html, /gridcalc\.|v2\.0|class="brand"|class="version"/i);
-  assert.match(html, /<h1 id="pageTitle">Grid Calculator<\/h1>/);
+  assert.match(html, /<h1 id="pageTitle">Pixel-Perfect Grid Calculator<\/h1>/);
+  assert.match(html, /<p>Pixel-Perfect Grid Calculator creates square canvases/);
   assert.match(html, /id="nextJoke"/);
+});
+
+test('project metadata and documentation use the renamed repository and Pages URL', () => {
+  const packageInfo = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  const conduct = fs.readFileSync(path.join(__dirname, '..', 'CODE_OF_CONDUCT.md'), 'utf8');
+  const repository = 'https://github.com/GameDev-Toolkit/pixel-perfect-grid-calculator';
+  const pages = 'https://gamedev-toolkit.github.io/pixel-perfect-grid-calculator/';
+  assert.equal(packageInfo.name, 'pixel-perfect-grid-calculator');
+  assert.ok(html.includes(`href="${repository}"`));
+  assert.ok(readme.includes(`# Pixel-Perfect Grid Calculator`));
+  assert.ok(readme.includes('(#pixel-perfect-grid-calculator)'));
+  assert.ok(readme.includes(`${repository}/actions/workflows/pages.yml/badge.svg`));
+  assert.ok(readme.includes(`${repository}/actions/workflows/pages.yml`));
+  assert.ok(readme.includes(`${repository}/issues`));
+  assert.ok(readme.includes(`git clone ${repository}.git`));
+  assert.ok(readme.includes('cd pixel-perfect-grid-calculator'));
+  assert.ok(readme.includes(`](${pages})`));
+  assert.ok(readme.includes(`${pages}#size=300`));
+  assert.ok(conduct.includes('Pixel-Perfect Grid Calculator maintainers'));
+  for (const content of [html, readme]) {
+    assert.doesNotMatch(content, /https:\/\/(?:github\.com\/GameDev-Toolkit|gamedev-toolkit\.github\.io)\/grid-calculator(?=[/\s.#)"']|$)/i);
+  }
 });
 
 test('randomized inputs preserve formulas and stay inside safe canvas limits', () => {
